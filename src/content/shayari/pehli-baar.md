@@ -1,11 +1,14 @@
 ---
-title: "Pehli Baar"
+title: tu chand aur me sitara
 date: 2026-12-27T09:00:00.000Z
-language: "Hindi"
-excerpt: "Kuch ehsaas pehli baar mein hi apne ho jaate hain."
+language: Hindi
+excerpt: ""
 featured: true
 ---
-कुछ एहसास ऐसे होते हैं,
-जो लफ़्ज़ों में ढल नहीं पाते।
-कुछ लोग ऐसे मिलते हैं,
-जो दिल से कभी निकल नहीं पाते।
+Kash tu chand aur me sitara hota 
+
+Raat ki iss tanhai ka safar sath hota
+
+Teri roshni se me bhi roshan ho jatah
+
+Aur har pal tere saath hamara nazara hota
