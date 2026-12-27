@@ -1,0 +1,38 @@
+---
+const { title = "The Unspoken Words", description = "Some feelings are better written than spoken." } = Astro.props;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#0b0b0d" />
+    <title>{title} · The Unspoken Words</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/styles/global.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="/">THE UNSPOKEN <span>WORDS.</span></a>
+      <nav aria-label="Main navigation">
+        <a href="/shayari/">Shayari</a>
+        <a href="/blogs/">Blogs</a>
+        <a href="/quotes/">Quotes</a>
+        <a href="/about/">About</a>
+      </nav>
+      <a class="write-link" href="/admin/">WRITE <span>↗</span></a>
+    </header>
+    <main><slot /></main>
+    <footer class="site-footer">
+      <a class="brand" href="/">THE UNSPOKEN <span>WORDS.</span></a>
+      <p>Some feelings are better written than spoken.</p>
+      <div class="footer-links">
+        <a href="/shayari/">Shayari</a><a href="/blogs/">Blogs</a><a href="/quotes/">Quotes</a><a href="/about/">About</a>
+      </div>
+      <small>© {new Date().getFullYear()} The Unspoken Words. All words, all feelings.</small>
+    </footer>
+  </body>
+</html>

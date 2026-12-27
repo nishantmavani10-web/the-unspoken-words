@@ -1,0 +1,68 @@
+backend:
+  name: turbo-github
+  turbo_site_id: YOUR_DECAP_TURBO_SITE_ID
+  branch: main
+
+media_folder: "public/images"
+public_folder: "/images"
+
+publish_mode: editorial_workflow
+
+locale: "en"
+
+collections:
+  - name: "shayari"
+    label: "Shayari"
+    folder: "src/content/shayari"
+    create: true
+    slug: "{{slug}}"
+    extension: "md"
+    format: "frontmatter"
+    fields:
+      - { label: "Title", name: "title", widget: "string" }
+      - { label: "Date", name: "date", widget: "datetime", required: false }
+      - { label: "Language", name: "language", widget: "select", options: ["Hindi", "English"], default: "Hindi" }
+      - { label: "Short preview", name: "excerpt", widget: "text", required: false }
+      - { label: "Featured", name: "featured", widget: "boolean", default: false, required: false }
+      - { label: "Shayari", name: "body", widget: "markdown" }
+
+  - name: "blogs"
+    label: "Blogs"
+    folder: "src/content/blogs"
+    create: true
+    slug: "{{slug}}"
+    extension: "md"
+    format: "frontmatter"
+    fields:
+      - { label: "Title", name: "title", widget: "string" }
+      - { label: "Date", name: "date", widget: "datetime", required: false }
+      - { label: "Language", name: "language", widget: "select", options: ["Hindi", "English"], default: "English" }
+      - { label: "Short preview", name: "excerpt", widget: "text", required: false }
+      - { label: "Featured", name: "featured", widget: "boolean", default: false, required: false }
+      - { label: "Blog content", name: "body", widget: "markdown" }
+
+  - name: "quotes"
+    label: "Quotes"
+    folder: "src/content/quotes"
+    create: true
+    slug: "{{slug}}"
+    extension: "md"
+    format: "frontmatter"
+    fields:
+      - { label: "Title", name: "title", widget: "string" }
+      - { label: "Date", name: "date", widget: "datetime", required: false }
+      - { label: "Language", name: "language", widget: "select", options: ["Hindi", "English"], default: "English" }
+      - { label: "Short quote / preview", name: "excerpt", widget: "text" }
+      - { label: "Optional note", name: "body", widget: "markdown", required: false }
+
+  - name: "pages"
+    label: "Pages"
+    files:
+      - label: "About Me"
+        name: "about"
+        file: "src/content/pages/about.md"
+        fields:
+          - { label: "Heading", name: "title", widget: "string" }
+          - { label: "Introduction", name: "intro", widget: "text" }
+          - { label: "Instagram profile URL", name: "instagram_url", widget: "string", required: false }
+          - { label: "About content", name: "body", widget: "markdown" }
