@@ -1,7 +1,7 @@
 backend:
-  name: turbo-github
-  turbo_site_id: YOUR_DECAP_TURBO_SITE_ID
-  branch: main
+name: turbo-github
+turbo_site_id: 479b9502-eba8-4867-b2cd-d48bb732afb7
+branch: main
 
 media_folder: "public/images"
 public_folder: "/images"
