@@ -1,14 +1,11 @@
 ---
-title: tu chand aur me sitara
-date: 2026-12-27T09:00:00.000Z
+title: "Shayari By Irfan zhakir "
+date: 2026-12-31T11:56:00.000+05:30
 language: Hindi
 excerpt: ""
 featured: true
 ---
-Kash tu chand aur me sitara hota 
-
-Raat ki iss tanhai ka safar sath hota
-
-Teri roshni se me bhi roshan ho jatah
-
-Aur har pal tere saath hamara nazara hota
+होने थे जितने खेल मुक़द्दर के हो गए
+हम टूटी नाव ले के समंदर के हो गए
+ख़ुशबू हमारे हाथ को छूकर गुज़र गई
+हम फूल सबको बाँट के पत्थर के हो गए
