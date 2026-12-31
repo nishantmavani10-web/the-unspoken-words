@@ -21,7 +21,8 @@ collections:
     fields:
       - { label: "Title", name: "title", widget: "string" }
       - { label: "Date", name: "date", widget: "datetime", required: false }
-      - { label: "Language", name: "language", widget: "select", options: ["Hindi", "English"], default: "Hindi" }
+      - { label: "Language", name: "language", widget: "select", options: ["Hindi", "English"], default: "English" }
+      - { label: "Blog Type", name: "blog_type", widget: "select", options: ["Public", "Personal"], default: "Public" }
       - { label: "Short preview", name: "excerpt", widget: "text", required: false }
       - { label: "Featured", name: "featured", widget: "boolean", default: false, required: false }
       - { label: "Shayari", name: "body", widget: "markdown" }
