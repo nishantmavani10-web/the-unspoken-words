@@ -1,22 +1,164 @@
+
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import { getCollection } from "astro:content";
+
 export async function getStaticPaths() {
-  return ["shayari","blogs","quotes"].map(section => ({ params: { section } }));
+  return ["shayari", "blogs", "quotes"].map(section => ({
+    params: { section }
+  }));
 }
+
 const { section } = Astro.params;
-const titles = { shayari: ["A collection of","unspoken feelings."], blogs: ["Pages from","within."], quotes: ["Little words,","lasting thoughts."] };
-const descriptions = { shayari: "Poetry in Hindi and English, written from the heart.", blogs: "Personal reflections, stories and thoughts.", quotes: "Small reminders for the moments in between." };
-const entries = (await getCollection(section)).sort((a,b) => (b.data.date?.valueOf() ?? 0) - (a.data.date?.valueOf() ?? 0));
+
+const titles = {
+  shayari: ["A collection of", "unspoken feelings."],
+  blogs: ["Pages from", "within."],
+  quotes: ["Little words,", "lasting thoughts."]
+};
+
+const descriptions = {
+  shayari: "Poetry in Hindi and English, written from the heart.",
+  blogs: "Stories, ideas, experiences and thoughts from different parts of life.",
+  quotes: "Small reminders for the moments in between."
+};
+
+const entries = (await getCollection(section))
+  .sort((a, b) =>
+    (b.data.date?.valueOf() ?? 0) -
+    (a.data.date?.valueOf() ?? 0)
+  );
+
+const publicBlogs = section === "blogs"
+  ? entries.filter(item =>
+      !item.data.blog_type || item.data.blog_type === "Public"
+    )
+  : [];
+
+const personalBlogs = section === "blogs"
+  ? entries.filter(item => item.data.blog_type === "Personal")
+  : [];
 ---
-<BaseLayout title={section[0].toUpperCase()+section.slice(1)}>
+
+<BaseLayout title={section[0].toUpperCase() + section.slice(1)}>
   <section class="listing-head">
     <a class="back-link" href="/">← HOME</a>
     <p class="eyebrow">THE COLLECTION / {section.toUpperCase()}</p>
-    <h1>{titles[section][0]}<br /><em>{titles[section][1]}</em></h1>
+
+    <h1>
+      {titles[section][0]}<br />
+      <em>{titles[section][1]}</em>
+    </h1>
+
     <p>{descriptions[section]}</p>
   </section>
-  <section class="section listing-section">
-    {entries.length ? <div class="writing-grid">{entries.map((item) => <a class="writing-card" href={`/${section}/${item.slug}/`}><span class="card-meta">{item.data.language} {item.data.date ? `· ${item.data.date.toLocaleDateString("en-IN", {day:"2-digit",month:"short",year:"numeric"})}` : ""}</span><h3>{item.data.title}</h3><p>{item.data.excerpt ?? "Open to read."}</p><span class="card-arrow">READ MORE ↗</span></a>)}</div> : <div class="empty-state"><span>✳</span><h2>Nothing here. Yet.</h2><p>The next words could be yours. Open the writing dashboard to publish your first post.</p><a class="button button-outline" href="/admin/">OPEN WRITING DASHBOARD ↗</a></div>}
-  </section>
+
+  {section === "blogs" ? (
+    <>
+      <section class="section listing-section">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">01 / OPEN TO EVERYONE</p>
+            <h2>Public <em>Blogs.</em></h2>
+          </div>
+        </div>
+
+        {publicBlogs.length ? (
+          <div class="writing-grid">
+            {publicBlogs.map((item) => (
+              <a class="writing-card" href={`/blogs/${item.slug}/`}>
+                <span class="card-meta">
+                  PUBLIC · {item.data.language}
+                  {item.data.date
+                    ? ` · ${item.data.date.toLocaleDateString("en-IN", {
+                        day: "2-digit",
+                        month: "short",
+                        year: "numeric"
+                      })}`
+                    : ""}
+                </span>
+
+                <h3>{item.data.title}</h3>
+                <p>{item.data.excerpt ?? "Open to read."}</p>
+                <span class="card-arrow">READ MORE ↗</span>
+              </a>
+            ))}
+          </div>
+        ) : (
+          <p class="empty-note">Public stories are coming soon.</p>
+        )}
+      </section>
+
+      <section class="section listing-section">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">02 / PERSONAL WRITINGS</p>
+            <h2>Personal <em>Blogs.</em></h2>
+          </div>
+        </div>
+
+        {personalBlogs.length ? (
+          <div class="writing-grid">
+            {personalBlogs.map((item) => (
+              <a class="writing-card" href={`/blogs/${item.slug}/`}>
+                <span class="card-meta">
+                  PERSONAL · {item.data.language}
+                  {item.data.date
+                    ? ` · ${item.data.date.toLocaleDateString("en-IN", {
+                        day: "2-digit",
+                        month: "short",
+                        year: "numeric"
+                      })}`
+                    : ""}
+                </span>
+
+                <h3>{item.data.title}</h3>
+                <p>{item.data.excerpt ?? "A page from my life."}</p>
+                <span class="card-arrow">READ MORE ↗</span>
+              </a>
+            ))}
+          </div>
+        ) : (
+          <p class="empty-note">Personal stories are waiting to be written.</p>
+        )}
+      </section>
+    </>
+  ) : (
+    <section class="section listing-section">
+      {entries.length ? (
+        <div class="writing-grid">
+          {entries.map((item) => (
+            <a class="writing-card" href={`/${section}/${item.slug}/`}>
+              <span class="card-meta">
+                {item.data.language}
+                {item.data.date
+                  ? ` · ${item.data.date.toLocaleDateString("en-IN", {
+                      day: "2-digit",
+                      month: "short",
+                      year: "numeric"
+                    })}`
+                  : ""}
+              </span>
+
+              <h3>{item.data.title}</h3>
+              <p>{item.data.excerpt ?? "Open to read."}</p>
+              <span class="card-arrow">READ MORE ↗</span>
+            </a>
+          ))}
+        </div>
+      ) : (
+        <div class="empty-state">
+          <span>✳</span>
+          <h2>Nothing here. Yet.</h2>
+          <p>
+            The next words could be yours. Open the writing dashboard
+            to publish your first post.
+          </p>
+          <a class="button button-outline" href="/admin/">
+            OPEN WRITING DASHBOARD ↗
+          </a>
+        </div>
+      )}
+    </section>
+  )}
 </BaseLayout>
